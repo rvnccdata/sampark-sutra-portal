@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ram Vichar Netam Sampark Sutra Kendra</title>
+  <style>
+    :root {
+      --navy: #0D2440;
+      --saffron: #E08A1E;
+      --saffron-light: #FFF6E8;
+      --green: #1E6B38;
+      --green-light: #EAF5EE;
+      --border: #D5DCE4;
+      --bg-page: #F3F5F8;
+      --text-dark: #1E293B;
+      --text-muted: #5A6A7E;
+      --left-w: 270px;
+      --right-w: 310px;
+      --top-h: 136px;
+      --bottom-h: 40px;
+      --gap: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Frozen 3x3 portal grid on desktop */
+    .portal-grid {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+      grid-template-rows: var(--top-h) minmax(0, 1fr) var(--bottom-h);
+      grid-template-areas:
+        "top-left top-center top-right"
+        "mid-left mid-center mid-right"
+        "bottom bottom bottom";
+      gap: var(--gap);
+      padding: var(--gap);
+      overflow: hidden;
+    }
+
+    .frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    /* Top row frozen heights */
+    .top-left {
+      grid-area: top-left;
+      width: var(--left-w);
+      height: var(--top-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-top: 3px solid var(--saffron);
+    }
+    .top-left img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .top-center {
+      grid-area: top-center;
+      height: var(--top-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 8px;
+      background: linear-gradient(to bottom, #FFFFFF, #FAFBFD);
+      border-top: 3px solid var(--navy);
+    }
+    .banner-wrap {
+      flex: 0 0 72px;
+      width: 100%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .banner-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-bar {
+      flex: 0 0 34px;
+      height: 34px;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      overflow: hidden;
+    }
+    .nav-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--navy);
+      background: #FFFFFF;
+      color: var(--navy);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      background: var(--saffron-light);
+      border-color: var(--saffron);
+      color: #9A5806;
+    }
+    .nav-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .top-right {
+      grid-area: top-right;
+      width: var(--right-w);
+      height: var(--top-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-top: 3px solid var(--green);
+    }
+    .top-right img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center 15%;
+    }
+
+    /* Panel headers frozen */
+    .panel-header {
+      flex: 0 0 38px;
+      height: 38px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--saffron);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Left panel frozen */
+    .mid-left {
+      grid-area: mid-left;
+      width: var(--left-w);
+      display: flex;
+      flex-direction: column;
+    }
+    .search-box-wrap {
+      flex: 0 0 50px;
+      padding: 8px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      font-size: 13px;
+      outline: none;
+    }
+    .scheme-list-container {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px;
+    }
+    .scheme-list-container ul { list-style: none; }
+    .scheme-list-container li { margin-bottom: 4px; }
+    .scheme-list-container a,
+    .scheme-list-container [data-scheme] {
+      display: block;
+      padding: 8px 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13.5px;
+      border-radius: 4px;
+      border-left: 3px solid transparent;
+      background: #F9FAFB;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+    .scheme-list-container a:hover,
+    .scheme-list-container [data-scheme]:hover {
+      background: var(--saffron-light);
+      border-left-color: var(--saffron);
+    }
+    .scheme-list-container a.active-scheme,
+    .scheme-list-container [data-scheme].active-scheme {
+      background: var(--green-light);
+      border-left-color: var(--green);
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Home Left Panel App Download Card */
+    .app-promo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 16px 12px;
+      margin-top: 6px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F4F9F6 100%);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--saffron);
+      border-radius: 6px;
+    }
+    .app-promo-icon {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+    .app-promo-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .app-promo-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .app-promo-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--green);
+      color: #1565C0 !important;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-left: none !important;
+    }
+    .app-promo-btn:hover {
+      background: #16532B !important;
+      border-left: none !important;
+    }
+    .app-promo-url {
+      font-size: 11px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* Center panel frozen */
+    .mid-center {
+      grid-area: mid-center;
+      display: flex;
+      flex-direction: column;
+    }
+    .center-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .welcome-screen {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .welcome-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F4F9F6 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--saffron);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .welcome-card h2 { color: var(--navy); font-size: 20px; margin-bottom: 8px; }
+    .welcome-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+    .quick-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .guide-step { background: #FFFFFF; border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+    .guide-step strong { display: block; color: var(--green); margin-bottom: 4px; font-size: 13.5px; }
+    .guide-step span { font-size: 12.5px; color: var(--text-muted); }
+
+    .scheme-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+
+    /* Right panel frozen */
+    .mid-right {
+      grid-area: mid-right;
+      width: var(--right-w);
+      display: flex;
+      flex-direction: column;
+    }
+    .right-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .contacts-panel {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px;
+    }
+    .hierarchy-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+    .contact-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-light);
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .contact-item {
+      padding: 7px 8px;
+      border-bottom: 1px solid #EEF2F6;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-name { font-weight: 600; color: var(--navy); }
+    .contact-phone { margin-right: 6pt; font-weight: 600; color: #B45309; white-space: nowrap; }
+
+    /* Bottom bar frozen */
+    .common-bottom {
+      grid-area: bottom;
+      height: var(--bottom-h);
+      background: var(--navy);
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      border-top: 2px solid var(--saffron);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .empty-msg { padding: 16px; text-align: center; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+    /* Allow horizontal scrolling for nav pills on narrow landscape screens */
+    @media (max-width: 1100px) {
+      .nav-bar {
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-bar::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    /* Stack panels cleanly on phones and tablets */
+    @media (max-width: 900px) {
+      html, body {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .portal-grid {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+
+      .top-left,
+      .top-center,
+      .top-right,
+      .mid-left,
+      .mid-right,
+      .common-bottom {
+        width: 100%;
+        height: auto;
+      }
+
+      .top-left,
+      .top-right {
+        max-height: 120px;
+      }
+
+      .top-center {
+        gap: 8px;
+        padding: 8px;
+      }
+
+      .banner-wrap {
+        flex: none;
+        height: 56px;
+      }
+
+      .nav-bar {
+        flex: none;
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow: visible;
+      }
+
+      .center-content,
+      .right-content {
+        height: auto;
+        min-height: 320px;
+        overflow: visible;
+      }
+
+      .scheme-iframe,
+      .hierarchy-iframe {
+        position: relative;
+        min-height: 380px;
+      }
+
+      .quick-guide {
+        grid-template-columns: 1fr;
+      }
+
+      .common-bottom {
+        white-space: normal;
+        text-align: center;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-grid">
+    <header class="frame top-left"><img src="Images/logo.png" alt="Logo" /></header>
+    <header class="frame top-center">
+      <div class="banner-wrap"><img src="Images/office_banner.png" alt="राम विचार नेताम संपर्क सूत्र केंद्र" /></div>
+      <nav class="nav-bar" id="deptNav">
+        <button class="nav-btn active" data-dept="home" onclick="loadDepartment('home')">Home</button>
+        <button class="nav-btn" data-dept="agriculture" onclick="loadDepartment('agriculture')">Agriculture</button>
+        <button class="nav-btn" data-dept="tribal" onclick="loadDepartment('tribal')">Tribal</button>
+        <button class="nav-btn" data-dept="fisheries" onclick="loadDepartment('fisheries')">Fisheries</button>
+        <button class="nav-btn" data-dept="animal_husbandry" onclick="loadDepartment('animal_husbandry')">Animal Husbandry</button>
+      </nav>
+    </header>
+    <header class="frame top-right"><img src="Images/photo.jpg" alt="Shri Ramvichar Netam" /></header>
+
+    <aside class="frame mid-left">
+      <div class="panel-header"><span id="leftPanelTitle">Mobile App</span></div>
+      <div class="search-box-wrap" style="display: none;"><input type="text" id="schemeSearch" class="search-input" placeholder="Search scheme by name..." oninput="filterSchemes()" /></div>
+      <div class="scheme-list-container" id="schemeListContainer">
+        <div class="app-promo-card">
+          <img src="Images/playstore_app_icon.png" alt="Ram Vichar Connect App Icon" class="app-promo-icon" />
+          <div class="app-promo-title">Ram Vichar Connect</div>
+          <div class="app-promo-sub">Download the official Android app from Google Play Store for updates and citizen connect.</div>
+          <a class="app-promo-btn" href="https://play.google.com/store/apps/details?id=com.ramvichar.connect" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, 'RamVicharApp', 'width=1000,height=700,noopener,noreferrer'); return false;">Get it on Google Play</a>
+          <div class="app-promo-url">https://play.google.com/store/apps/details?id=com.ramvichar.connect</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="frame mid-center">
+      <div class="panel-header"><span id="centerPanelTitle">Scheme Details</span></div>
+      <div class="center-content">
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-card">
+            <h2>Ram Vichar Netam Sampark Sutra Kendra</h2>
+            <p>Browse active government schemes, departmental hierarchies, and key office contacts across Agriculture, Tribal Welfare, Fisheries, and Animal Husbandry.</p>
+          </div>
+          <div class="quick-guide">
+            <div class="guide-step"><strong>1. Choose Department</strong><span>Click a department button in the top bar to load active schemes and hierarchy.</span></div>
+            <div class="guide-step"><strong>2. Filter or Select</strong><span>Search by scheme name and click any scheme on the left panel.</span></div>
+            <div class="guide-step"><strong>3. Review Details</strong><span>Read complete scheme details in the center panel and hierarchy on the right.</span></div>
+          </div>
+        </div>
+        <iframe id="schemeFrame" class="scheme-iframe" title="Scheme Description"></iframe>
+      </div>
+    </main>
+
+    <aside class="frame mid-right">
+      <div class="panel-header"><span id="rightPanelTitle">Important Contacts</span></div>
+      <div class="right-content">
+        <div id="contactsPanel" class="contacts-panel">
+          <div class="contact-group">
+            <div class="contact-group-title">Sampark Sutra Kendra</div>
+            <div class="contact-item"><span class="contact-phone">75 6662 5551</span><span class="contact-name">Office Helpline</span></div>
+            <div class="contact-item"><span class="contact-phone">75 6666 5532</span><span class="contact-name">Awnish Singh Thakur</span></div>
+            <div class="contact-item"><span class="contact-phone">81 0350 8350</span><span class="contact-name">Nandini Sahu</span></div>
+            <div class="contact-item"><span class="contact-phone">62 6711 2811</span><span class="contact-name">Dulesh Banjare</span></div>
+            <div class="contact-item"><span class="contact-phone">93 2967 1867</span><span class="contact-name">Kajal Meshram</span></div>
+            <div class="contact-item"><span class="contact-phone">93 9929 7879</span><span class="contact-name">Gajanan Sahu</span></div>
+            <div class="contact-item"><span class="contact-phone">91 7999 9276</span><span class="contact-name">Chandan Singh</span></div>
+            <div class="contact-item"><span class="contact-phone">99 9333 7775</span><span class="contact-name">Sandeep Jaiswal</span></div>
+          </div>
+        </div>
+        <iframe id="hierarchyFrame" class="hierarchy-iframe" title="Department Hierarchy"></iframe>
+      </div>
+    </aside>
+
+    <footer class="frame common-bottom">&copy; Ram Vichar Netam Sampark Sutra Kendra &mdash; Departmental Schemes &amp; Hierarchy Portal</footer>
+  </div>
+
+  <script>
+    const DEPT_CONFIG = {
+      agriculture: { label: 'Agriculture', listCandidates: ['Lists/agriculture.html', 'Lists/Agriculture.html', 'Lists/agriculture_list.html'], hierarchyFile: 'Hierarchy/agriculture.html' },
+      tribal: { label: 'Tribal', listCandidates: ['Lists/tribal.html', 'Lists/Tribal.html', 'Lists/tribal_list.html'], hierarchyFile: 'Hierarchy/tribal.html' },
+      fisheries: { label: 'Fisheries', listCandidates: ['Lists/fisheries.html', 'Lists/Fisheries.html', 'Lists/fisheries_list.html'], hierarchyFile: 'Hierarchy/fisheries.html' },
+      animal_husbandry: { label: 'Animal Husbandry', listCandidates: ['Lists/animal_husbandry.html', 'Lists/animal-husbandry.html', 'Lists/animalhusbandry.html', 'Lists/Animal_Husbandry.html', 'Lists/animal_husbandry_list.html'], hierarchyFile: 'Hierarchy/animal_husbandry.html' }
+    };
+    let activeDeptRequestId = 0;
+
+    function withBaseHref(html, folderHref) {
+      const guard = '<style>html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important;box-sizing:border-box!important;margin:0!important;}</style>';
+      let out = html;
+      if (!/<base\s/i.test(out)) {
+        const baseTag = `<base href="${folderHref}">`;
+        out = /<head[^>]*>/i.test(out) ? out.replace(/<head([^>]*)>/i, `<head$1>${baseTag}`) : baseTag + out;
+      }
+      return /<\/head>/i.test(out) ? out.replace(/<\/head>/i, `${guard}</head>`) : guard + out;
+    }
+
+    async function fetchFirstAvailable(paths) {
+      let lastStatus = 'not found';
+      for (const path of paths) {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (res.ok) return { html: await res.text(), path };
+          lastStatus = `HTTP ${res.status}`;
+        } catch (e) { lastStatus = e.message || 'network error'; }
+      }
+      throw new Error(`${paths[0]} (${lastStatus})`);
+    }
+
+    function setActiveNav(deptKey) {
+      document.querySelectorAll('#deptNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.dept === deptKey));
+    }
+
+    function showHomeCenter() {
+      document.getElementById('centerPanelTitle').textContent = 'Scheme Details';
+      document.getElementById('welcomeScreen').style.display = 'block';
+      const f = document.getElementById('schemeFrame');
+      f.style.display = 'none'; f.removeAttribute('src'); f.removeAttribute('srcdoc');
+    }
+
+    function clearCenterPanel(titleText) {
+      document.getElementById('centerPanelTitle').textContent = titleText;
+      document.getElementById('welcomeScreen').style.display = 'none';
+      const f = document.getElementById('schemeFrame');
+      f.style.display = 'none'; f.removeAttribute('src'); f.removeAttribute('srcdoc');
+    }
+
+    async function openScheme(targetPath, clickedEl) {
+      if (!targetPath) return;
+      const cleaned = decodeURIComponent(targetPath).replace(/\\/g, '/').replace(/^\.\//, '');
+      const fileName = cleaned.split('/').pop();
+      const candidates = Array.from(new Set([
+        cleaned,
+        cleaned.toLowerCase().startsWith('schemes/') ? cleaned : `Schemes/${fileName}`,
+        `Schemes/${encodeURI(fileName)}`
+      ]));
+      document.querySelectorAll('#schemeListContainer a, #schemeListContainer [data-scheme]').forEach(el => el.classList.remove('active-scheme'));
+      if (clickedEl) {
+        clickedEl.classList.add('active-scheme');
+        const lbl = clickedEl.textContent.trim().replace(/\s+/g, ' ');
+        if (lbl) document.getElementById('centerPanelTitle').textContent = lbl;
+      }
+      document.getElementById('welcomeScreen').style.display = 'none';
+      const frame = document.getElementById('schemeFrame');
+      frame.style.display = 'block';
+      const baseOrigin = new URL('./Schemes/', window.location.href).href;
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(candidate, { cache: 'no-store' });
+          if (res.ok) {
+            frame.removeAttribute('src');
+            frame.srcdoc = withBaseHref(await res.text(), baseOrigin);
+            return;
+          }
+        } catch (_) {}
+      }
+      frame.removeAttribute('src');
+      frame.srcdoc = `<div style="font-family:Segoe UI,sans-serif;padding:20px;color:#334155;"><h3>Scheme file not found</h3><p>Could not load <code>Schemes/${fileName}</code>.</p></div>`;
+    }
+
+    function showContactsRight() {
+      document.getElementById('rightPanelTitle').textContent = 'Important Contacts';
+      document.getElementById('contactsPanel').style.display = 'block';
+      const h = document.getElementById('hierarchyFrame');
+      h.style.display = 'none'; h.removeAttribute('src'); h.removeAttribute('srcdoc');
+    }
+
+    async function loadHierarchy(deptKey, label, requestId) {
+      const cfg = DEPT_CONFIG[deptKey];
+      const hFrame = document.getElementById('hierarchyFrame');
+      document.getElementById('rightPanelTitle').textContent = `${label} Hierarchy`;
+      document.getElementById('contactsPanel').style.display = 'none';
+      hFrame.style.display = 'block';
+      const baseOrigin = new URL('./Hierarchy/', window.location.href).href;
+      try {
+        const res = await fetch(cfg.hierarchyFile, { cache: 'no-store' });
+        if (requestId !== activeDeptRequestId) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const html = (await res.text()).trim();
+        if (requestId !== activeDeptRequestId) return;
+        hFrame.removeAttribute('src');
+        hFrame.srcdoc = html ? withBaseHref(html, baseOrigin) : `<p style="font-family:Segoe UI,sans-serif;color:#5A6A7E;padding:16px;">${label} hierarchy file is blank.</p>`;
+      } catch (err) {
+        if (requestId !== activeDeptRequestId) return;
+        hFrame.removeAttribute('src');
+        hFrame.srcdoc = `<p style="font-family:Segoe UI,sans-serif;color:#5A6A7E;padding:16px;">Unable to load <strong>${cfg.hierarchyFile}</strong>.</p>`;
+      }
+    }
+
+    async function loadDepartment(deptKey) {
+      const requestId = ++activeDeptRequestId;
+      setActiveNav(deptKey);
+      document.getElementById('schemeSearch').value = '';
+      const listContainer = document.getElementById('schemeListContainer');
+      const searchWrap = document.querySelector('.search-box-wrap');
+
+      if (deptKey === 'home') {
+        if (searchWrap) searchWrap.style.display = 'none';
+        document.getElementById('leftPanelTitle').textContent = 'Mobile App';
+        listContainer.innerHTML = `
+          <div class="app-promo-card">
+            <img src="Images/playstore_app_icon.png" alt="Ram Vichar Connect App Icon" class="app-promo-icon" />
+            <div class="app-promo-title">Ram Vichar Connect</div>
+            <div class="app-promo-sub">Download the official Android app from Google Play Store for updates and citizen connect.</div>
+            <a class="app-promo-btn" href="https://play.google.com/store/apps/details?id=com.ramvichar.connect" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, 'RamVicharApp', 'width=1000,height=700,noopener,noreferrer'); return false;">Get it on Google Play</a>
+            <div class="app-promo-url">https://play.google.com/store/apps/details?id=com.ramvichar.connect</div>
+          </div>
+        `;
+        showHomeCenter();
+        showContactsRight();
+        return;
+      }
+
+      if (searchWrap) searchWrap.style.display = '';
+      const cfg = DEPT_CONFIG[deptKey];
+      document.getElementById('leftPanelTitle').textContent = `${cfg.label} Schemes`;
+      listContainer.innerHTML = '<div class="empty-msg">Loading schemes...</div>';
+      clearCenterPanel(`${cfg.label} — Scheme Details`);
+      loadHierarchy(deptKey, cfg.label, requestId);
+      try {
+        const { html } = await fetchFirstAvailable(cfg.listCandidates);
+        if (requestId !== activeDeptRequestId) return;
+        listContainer.innerHTML = `<div style="max-width:100%;overflow-x:hidden;">${html}</div>`;
+        bindSchemeListEvents();
+      } catch (err) {
+        if (requestId !== activeDeptRequestId) return;
+        listContainer.innerHTML = `<div class="empty-msg">Could not load <strong>${cfg.listCandidates[0]}</strong> (${err.message}).</div>`;
+      }
+    }
+
+    function bindSchemeListEvents() {
+      document.querySelectorAll('#schemeListContainer a, #schemeListContainer [data-scheme]').forEach(el => {
+        const target = el.getAttribute('data-scheme') || el.getAttribute('href') || '';
+        if (el.tagName === 'A') el.removeAttribute('target');
+        el.addEventListener('click', e => { e.preventDefault(); openScheme(target, el); });
+      });
+    }
+
+    function filterSchemes() {
+      const q = document.getElementById('schemeSearch').value.trim().toLowerCase();
+      const items = document.querySelectorAll('#schemeListContainer li');
+      if (items.length > 0) {
+        items.forEach(li => li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none');
+        return;
+      }
+      document.querySelectorAll('#schemeListContainer a, #schemeListContainer [data-scheme]').forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    // Initialize home view on load
+    loadDepartment('home');
+  </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कृषि विभाग — विभागीय पदानुक्रम</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #F8FAFC;
+      color: #1E293B;
+      font-family: "Noto Sans Devanagari", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.4;
+      padding: 8px;
+    }
+    .hierarchy-header {
+      background: linear-gradient(135deg, #0D2440 0%, #1E6B38 100%);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-bottom: 3px solid #E08A1E;
+      text-align: center;
+    }
+    .hierarchy-header .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .hierarchy-header h1 { font-size: 14px; font-weight: 700; }
+    .hierarchy-header p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+
+    .level-list { display: flex; flex-direction: column; gap: 5px; }
+    .level-card {
+      background: #FFFFFF;
+      border: 1px solid #D5DCE4;
+      border-radius: 6px;
+      padding: 8px 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .card-1 { border-left: 4px solid #0D2440; }
+    .card-2 { border-left: 4px solid #1E6B38; }
+    .card-3 { border-left: 4px solid #E08A1E; }
+    .card-4 { border-left: 4px solid #1E6B38; }
+    .card-5 { border-left: 4px solid #E08A1E; }
+    .card-6 { border-left: 4px solid #0D2440; }
+    .card-7 { border-left: 4px solid #1E6B38; }
+    .card-8 { border-left: 4px solid #E08A1E; }
+    .card-9 { border-left: 4px solid #0D2440; }
+    .card-10 { border-left: 4px solid #1E6B38; }
+
+    .level-title {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+      background: #E2E8F0;
+      color: #0D2440;
+    }
+    .badge-green { background: #EAF5EE; color: #1E6B38; }
+    .badge-saffron { background: #FFF6E8; color: #B45309; }
+
+    .level-role { font-size: 12px; font-weight: 700; color: #1E293B; }
+    .level-sub { font-size: 11px; color: #5A6A7E; margin-top: 2px; }
+
+    .arrow-down {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #94A3B8;
+      font-size: 12px;
+      line-height: 1;
+      margin: -1px 0;
+    }
+    .note-box {
+      margin-top: 8px;
+      background: #FFF6E8;
+      border: 1px solid #F3D19E;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #7C4A0A;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <div class="hierarchy-header">
+    <div> </div>
+    
+  </div>
+
+  <div class="level-list">
+    <div class="level-card card-1">
+      <div class="level-title">ग्राम / पंचायत स्तर (Village Level)</div>
+      <div class="level-role">ग्रामीण कृषि विस्तार अधिकारी (RAEO)</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-2">
+      <div class="level-title badge-green">सेक्टर / क्लस्टर स्तर (Cluster Level)</div>
+      <div class="level-role">कृषि विकास अधिकारी (ADO)</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-3">
+      <div class="level-title badge-saffron">विकासखंड स्तर (Block Level)</div>
+      <div class="level-role">वरिष्ठ कृषि विकास अधिकारी (SADO)</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-4">
+      <div class="level-title badge-green">अनुविभाग स्तर (Sub-Division Level)</div>
+      <div class="level-role">सहायक संचालक कृषि (ADA)</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-5">
+      <div class="level-title badge-saffron">जिला स्तर (District Level)</div>
+      <div class="level-role">उप संचालक कृषि (DDA)</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-6">
+      <div class="level-title">संभाग स्तर (Division / Sambhag Level)</div>
+      <div class="level-role">संयुक्त संचालक कृषि (JDA)</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-7">
+      <div class="level-title badge-green">संचालनालय स्तर — शाखा प्रमुख</div>
+      <div class="level-role">अपर संचालक कृषि (Additional Director)</div>
+      <div class="level-sub">Directorate, Nava Raipur</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-8">
+      <div class="level-title badge-saffron">संचालनालय प्रमुख (Executive Head)</div>
+      <div class="level-role">संचालक कृषि (Director of Agriculture)</div>
+      <div class="level-sub">Indravati Bhawan</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-9">
+      <div class="level-title">मंत्रालय / शासन स्तर (Policy Head)</div>
+      <div class="level-role">कृषि उत्पादन आयुक्त / प्रमुख सचिव / सचिव (APC / Secretary)</div>
+      <div class="level-sub">Mahanadi Bhawan</div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="level-card card-10">
+      <div class="level-title badge-green">सर्वोच्च राजनीतिक प्रमुख (Political Head)</div>
+      <div class="level-role">कृषि मंत्री (Minister of Agriculture)</div>
+      <div class="level-sub">Political Head of the Department</div>
+    </div>
+  </div>
+
+  <div class="note-box">
+   
+  </div>
+</body>
+</html>
