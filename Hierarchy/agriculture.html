@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>कृषि विभाग — विभागीय पदानुक्रम</title>
+  <title>कृषि विभाग — समेकित विभागीय पदानुक्रम</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -16,26 +16,77 @@
       line-height: 1.4;
       padding: 8px;
     }
+
+    /* Green top header + tabs */
     .hierarchy-header {
       background: linear-gradient(135deg, #0D2440 0%, #1E6B38 100%);
       color: #FFFFFF;
       border-radius: 6px;
-      padding: 10px 12px;
+      padding: 10px 10px 9px;
       margin-bottom: 8px;
       border-bottom: 3px solid #E08A1E;
       text-align: center;
     }
     .hierarchy-header .tag {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.16);
       padding: 2px 8px;
       border-radius: 999px;
       margin-bottom: 4px;
     }
-    .hierarchy-header h1 { font-size: 14px; font-weight: 700; }
-    .hierarchy-header p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+    .hierarchy-header h1 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+    }
+    .sub-tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(13, 36, 64, 0.45);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .sub-tab-btn:hover {
+      background: #FFF6E8;
+      color: #7C4A0A;
+      border-color: #E08A1E;
+    }
+    .sub-tab-btn.active {
+      background: #E08A1E;
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .section-subtitle {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0D2440;
+      background: #EAF5EE;
+      border-left: 4px solid #1E6B38;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
 
     .level-list { display: flex; flex-direction: column; gap: 5px; }
     .level-card {
@@ -83,6 +134,7 @@
       line-height: 1;
       margin: -1px 0;
     }
+
     .note-box {
       margin-top: 8px;
       background: #FFF6E8;
@@ -96,78 +148,227 @@
   </style>
 </head>
 <body>
-  <div class="hierarchy-header">
-    <div> </div>
-    
-  </div>
+  <header class="hierarchy-header">
+  
+    <nav class="sub-nav" aria-label="कृषि विभाग के अंतर्गत संस्थाएँ">
+      <button type="button" class="sub-tab-btn active" data-tab="krishi" onclick="switchHierarchyTab('krishi')">कृषि</button>
+      <button type="button" class="sub-tab-btn" data-tab="mandi" onclick="switchHierarchyTab('mandi')">मंडी बोर्ड</button>
+      <button type="button" class="sub-tab-btn" data-tab="beej" onclick="switchHierarchyTab('beej')">बीज निगम</button>
+      <button type="button" class="sub-tab-btn" data-tab="warehouse" onclick="switchHierarchyTab('warehouse')">वेयरहाउस</button>
+      <button type="button" class="sub-tab-btn" data-tab="vishwavidyalay" onclick="switchHierarchyTab('vishwavidyalay')">विश्वविद्यालय</button>
+    </nav>
+  </header>
 
-  <div class="level-list">
-    <div class="level-card card-1">
-      <div class="level-title">ग्राम / पंचायत स्तर (Village Level)</div>
-      <div class="level-role">ग्रामीण कृषि विस्तार अधिकारी (RAEO)</div>
+  <!-- 1. कृषि विभाग -->
+  <section id="panel-krishi" class="tab-panel active">
+    <div class="section-subtitle">कृषि विभाग (Department of Agriculture)</div>
+    <div class="level-list">
+      <div class="level-card card-1">
+        <div class="level-title">ग्राम / पंचायत स्तर (Village Level)</div>
+        <div class="level-role">ग्रामीण कृषि विस्तार अधिकारी (RAEO)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-2">
+        <div class="level-title badge-green">सेक्टर / क्लस्टर स्तर (Cluster Level)</div>
+        <div class="level-role">कृषि विकास अधिकारी (ADO)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-3">
+        <div class="level-title badge-saffron">विकासखंड स्तर (Block Level)</div>
+        <div class="level-role">वरिष्ठ कृषि विकास अधिकारी (SADO)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-4">
+        <div class="level-title badge-green">अनुविभाग स्तर (Sub-Division Level)</div>
+        <div class="level-role">सहायक संचालक कृषि (ADA)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-5">
+        <div class="level-title badge-saffron">जिला स्तर (District Level)</div>
+        <div class="level-role">उप संचालक कृषि (DDA)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-6">
+        <div class="level-title">संभाग स्तर (Division / Sambhag Level)</div>
+        <div class="level-role">संयुक्त संचालक कृषि (JDA)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-7">
+        <div class="level-title badge-green">संचालनालय स्तर — शाखा प्रमुख</div>
+        <div class="level-role">अपर संचालक कृषि (Additional Director)</div>
+        <div class="level-sub">Directorate, Nava Raipur</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-8">
+        <div class="level-title badge-saffron">संचालनालय प्रमुख (Executive Head)</div>
+        <div class="level-role">संचालक कृषि (Director of Agriculture)</div>
+        <div class="level-sub">Indravati Bhawan</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-9">
+        <div class="level-title">मंत्रालय / शासन स्तर (Policy Head)</div>
+        <div class="level-role">कृषि उत्पादन आयुक्त / प्रमुख सचिव / सचिव (APC / Secretary)</div>
+        <div class="level-sub">Mahanadi Bhawan</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-10">
+        <div class="level-title badge-green">सर्वोच्च राजनीतिक प्रमुख (Political Head)</div>
+        <div class="level-role">कृषि मंत्री (Minister of Agriculture)</div>
+        <div class="level-sub">Political Head of the Department</div>
+      </div>
     </div>
-    <div class="arrow-down">↓</div>
+  </section>
 
-    <div class="level-card card-2">
-      <div class="level-title badge-green">सेक्टर / क्लस्टर स्तर (Cluster Level)</div>
-      <div class="level-role">कृषि विकास अधिकारी (ADO)</div>
+  <!-- 2. मंडी बोर्ड -->
+  <section id="panel-mandi" class="tab-panel">
+    <div class="section-subtitle">कृषि उपज मंडी बोर्ड (Mandi Board)</div>
+    <div class="level-list">
+      <div class="level-card card-1">
+        <div class="level-title">मंडी / उप-मंडी स्तर (Market Yard Level)</div>
+        <div class="level-role">मंडी निरीक्षक / उप-निरीक्षक (Mandi Inspector / Sub-Inspector)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-2">
+        <div class="level-title badge-green">कृषि उपज मंडी समिति प्रमुख (Mandi Committee Level)</div>
+        <div class="level-role">मंडी सचिव (Mandi Secretary)</div>
+        <div class="level-sub">'क', 'ख', 'ग', 'घ' वर्ग अनुसार</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-3">
+        <div class="level-title badge-saffron">संभागीय / क्षेत्रीय कार्यालय स्तर (Regional / Divisional Office)</div>
+        <div class="level-role">सहायक संचालक (Assistant Director)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-4">
+        <div class="level-title badge-green">संभागीय कार्यालय प्रमुख (Division / Regional Head)</div>
+        <div class="level-role">उप संचालक (Deputy Director)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-5">
+        <div class="level-title badge-saffron">मुख्यालय स्तर — शाखा प्रमुख</div>
+        <div class="level-role">संयुक्त संचालक (Joint Director)</div>
+        <div class="level-sub">Headquarters, Nava Raipur</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-6">
+        <div class="level-title">मुख्यालय स्तर — वरिष्ठ प्रशासनिक प्रमुख (HQ)</div>
+        <div class="level-role">अपर प्रबंध संचालक (Additional Managing Director - AMD)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-7">
+        <div class="level-title badge-green">बोर्ड का सर्वोच्च कार्यकारी प्रमुख (Executive Head)</div>
+        <div class="level-role">प्रबंध संचालक (Managing Director - MD)</div>
+        <div class="level-sub">IAS अधिकारी</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-8">
+        <div class="level-title badge-saffron">बोर्ड के राजनीतिक/प्रशासनिक प्रमुख</div>
+        <div class="level-role">अध्यक्ष, मंडी बोर्ड (Chairman, Mandi Board)</div>
+        <div class="level-sub">सामान्यतः कृषि मंत्री या शासन द्वारा नियुक्त जनप्रतिनिधि</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-9">
+        <div class="level-title">मंत्रालय / शासन स्तर (Policy Level)</div>
+        <div class="level-role">कृषि उत्पादन आयुक्त / सचिव (APC / Secretary)</div>
+        <div class="level-sub">Mahanadi Bhawan</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-10">
+        <div class="level-title badge-green">सर्वोच्च राजनीतिक प्रमुख (Political Head)</div>
+        <div class="level-role">कृषि मंत्री (Minister of Agriculture)</div>
+      </div>
     </div>
-    <div class="arrow-down">↓</div>
+  </section>
 
-    <div class="level-card card-3">
-      <div class="level-title badge-saffron">विकासखंड स्तर (Block Level)</div>
-      <div class="level-role">वरिष्ठ कृषि विकास अधिकारी (SADO)</div>
+  <!-- 3. बीज निगम -->
+  <section id="panel-beej" class="tab-panel">
+    <div class="section-subtitle">छत्तीसगढ़ राज्य बीज एवं कृषि विकास निगम (Beej Nigam)</div>
+    <div class="level-list">
+      <div class="level-card card-1">
+        <div class="level-title">जमीनी स्तर का संपर्क (Field Level)</div>
+        <div class="level-role">बीज उत्पादन सहायक / प्रक्षेत्र प्रभारी</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-3">
+        <div class="level-title badge-saffron">जिला / क्षेत्रीय प्रमुख</div>
+        <div class="level-role">क्षेत्रीय प्रबंधक / प्रक्रिया केंद्र प्रभारी</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-2">
+        <div class="level-title badge-green">राज्य स्तर का सर्वोच्च प्रमुख</div>
+        <div class="level-role">प्रबंध संचालक (MD) एवं अध्यक्ष (Chairman)</div>
+      </div>
     </div>
-    <div class="arrow-down">↓</div>
+  </section>
 
-    <div class="level-card card-4">
-      <div class="level-title badge-green">अनुविभाग स्तर (Sub-Division Level)</div>
-      <div class="level-role">सहायक संचालक कृषि (ADA)</div>
+  <!-- 4. वेयरहाउस -->
+  <section id="panel-warehouse" class="tab-panel">
+    <div class="section-subtitle">छत्तीसगढ़ राज्य भंडार गृह निगम (Warehousing Corp)</div>
+    <div class="level-list">
+      <div class="level-card card-1">
+        <div class="level-title">जमीनी स्तर का संपर्क (Field Level)</div>
+        <div class="level-role">तकनीकी सहायक / गोदाम प्रभारी</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-3">
+        <div class="level-title badge-saffron">जिला / क्षेत्रीय प्रमुख</div>
+        <div class="level-role">शाखा प्रबंधक (Branch Manager)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-2">
+        <div class="level-title badge-green">राज्य स्तर का सर्वोच्च प्रमुख</div>
+        <div class="level-role">प्रबंध संचालक (MD) एवं अध्यक्ष (Chairman)</div>
+      </div>
     </div>
-    <div class="arrow-down">↓</div>
+  </section>
 
-    <div class="level-card card-5">
-      <div class="level-title badge-saffron">जिला स्तर (District Level)</div>
-      <div class="level-role">उप संचालक कृषि (DDA)</div>
+  <!-- 5. विश्वविद्यालय -->
+  <section id="panel-vishwavidyalay" class="tab-panel">
+    <div class="section-subtitle">इंदिरा गांधी कृषि विश्वविद्यालय (IGKV — अनुसंधान/शिक्षा)</div>
+    <div class="level-list">
+      <div class="level-card card-1">
+        <div class="level-title">जमीनी स्तर का संपर्क (Field Level)</div>
+        <div class="level-role">कृषि विज्ञान केंद्र (KVK) के वैज्ञानिक</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-3">
+        <div class="level-title badge-saffron">जिला / क्षेत्रीय प्रमुख</div>
+        <div class="level-role">वरिष्ठ वैज्ञानिक एवं प्रमुख (KVK Head)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="level-card card-2">
+        <div class="level-title badge-green">राज्य स्तर का सर्वोच्च प्रमुख</div>
+        <div class="level-role">कुलपति (Vice Chancellor)</div>
+      </div>
     </div>
-    <div class="arrow-down">↓</div>
-
-    <div class="level-card card-6">
-      <div class="level-title">संभाग स्तर (Division / Sambhag Level)</div>
-      <div class="level-role">संयुक्त संचालक कृषि (JDA)</div>
-    </div>
-    <div class="arrow-down">↓</div>
-
-    <div class="level-card card-7">
-      <div class="level-title badge-green">संचालनालय स्तर — शाखा प्रमुख</div>
-      <div class="level-role">अपर संचालक कृषि (Additional Director)</div>
-      <div class="level-sub">Directorate, Nava Raipur</div>
-    </div>
-    <div class="arrow-down">↓</div>
-
-    <div class="level-card card-8">
-      <div class="level-title badge-saffron">संचालनालय प्रमुख (Executive Head)</div>
-      <div class="level-role">संचालक कृषि (Director of Agriculture)</div>
-      <div class="level-sub">Indravati Bhawan</div>
-    </div>
-    <div class="arrow-down">↓</div>
-
-    <div class="level-card card-9">
-      <div class="level-title">मंत्रालय / शासन स्तर (Policy Head)</div>
-      <div class="level-role">कृषि उत्पादन आयुक्त / प्रमुख सचिव / सचिव (APC / Secretary)</div>
-      <div class="level-sub">Mahanadi Bhawan</div>
-    </div>
-    <div class="arrow-down">↓</div>
-
-    <div class="level-card card-10">
-      <div class="level-title badge-green">सर्वोच्च राजनीतिक प्रमुख (Political Head)</div>
-      <div class="level-role">कृषि मंत्री (Minister of Agriculture)</div>
-      <div class="level-sub">Political Head of the Department</div>
-    </div>
-  </div>
+  </section>
 
   <div class="note-box">
    
   </div>
+
+  <script>
+    const TAB_HEADINGS = {
+      krishi: 'कृषि विभाग — पदानुक्रम',
+      mandi: 'मंडी बोर्ड — पदानुक्रम',
+      beej: 'बीज निगम — पदानुक्रम',
+      warehouse: 'वेयरहाउस — पदानुक्रम',
+      vishwavidyalay: 'विश्वविद्यालय — पदानुक्रम'
+    };
+
+    function switchHierarchyTab(tabKey) {
+      document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabKey}`);
+      });
+      const heading = document.getElementById('activeHeading');
+      if (heading && TAB_HEADINGS[tabKey]) {
+        heading.textContent = TAB_HEADINGS[tabKey];
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
