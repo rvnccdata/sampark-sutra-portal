@@ -264,17 +264,18 @@
     .app-promo-btn {
       display: inline-block;
       width: 100%;
-      padding: 9px 12px;
-      background: var(--green);
-      color: #1565C0 !important;
+      padding: 10px 14px;
+      background: #1565C0;
+      color: #FFFFFF !important;
       text-decoration: none;
-      border-radius: 5px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border-left: none !important;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none !important;
+      box-shadow: 0 2px 4px rgba(21, 101, 192, 0.25);
     }
     .app-promo-btn:hover {
-      background: #16532B !important;
+      background: #0D47A1 !important;
       border-left: none !important;
     }
     .app-promo-url {
@@ -412,7 +413,7 @@
       }
     }
 
-    /* Stack panels cleanly on phones and tablets */
+    /* Mobile & Tablet Structured Layout */
     @media (max-width: 900px) {
       html, body {
         width: 100%;
@@ -423,35 +424,59 @@
       }
 
       .portal-grid {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+          "top-left top-right"
+          "top-center top-center"
+          "mid-left mid-left"
+          "mid-center mid-center"
+          "mid-right mid-right"
+          "bottom bottom";
         height: auto;
+        gap: 8px;
+        padding: 8px;
         overflow: visible;
       }
 
       .top-left,
-      .top-center,
-      .top-right,
-      .mid-left,
-      .mid-right,
-      .common-bottom {
+      .top-right {
         width: 100%;
-        height: auto;
+        height: 100px;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
-      .top-left,
-      .top-right {
-        max-height: 120px;
+      .top-left img,
+      .top-right img {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 88px;
+        object-fit: contain;
+        border-radius: 4px;
       }
 
       .top-center {
+        width: 100%;
+        height: auto;
         gap: 8px;
         padding: 8px;
       }
 
       .banner-wrap {
         flex: none;
-        height: 56px;
+        height: auto;
+        max-height: 60px;
+      }
+
+      .banner-wrap img {
+        width: 100%;
+        max-height: 56px;
+        object-fit: contain;
       }
 
       .nav-bar {
@@ -459,30 +484,78 @@
         height: auto;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 6px;
         overflow: visible;
+      }
+
+      .nav-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .mid-left,
+      .mid-center,
+      .mid-right,
+      .common-bottom {
+        width: 100%;
+        height: auto;
+      }
+
+      .scheme-list-container {
+        max-height: 360px;
+        overflow-y: auto;
+      }
+
+      .app-promo-card {
+        padding: 14px 12px;
+        gap: 8px;
+        margin-top: 2px;
+      }
+
+      .app-promo-icon {
+        width: 68px;
+        height: 68px;
       }
 
       .center-content,
       .right-content {
         height: auto;
-        min-height: 320px;
+        min-height: 280px;
         overflow: visible;
+      }
+
+      .welcome-screen {
+        padding: 14px;
+        height: auto;
+      }
+
+      .welcome-card {
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      .welcome-card h2 {
+        font-size: 17px;
+      }
+
+      .quick-guide {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 10px;
       }
 
       .scheme-iframe,
       .hierarchy-iframe {
         position: relative;
+        height: 460px;
         min-height: 380px;
-      }
-
-      .quick-guide {
-        grid-template-columns: 1fr;
       }
 
       .common-bottom {
         white-space: normal;
         text-align: center;
-        padding: 8px 10px;
+        padding: 10px;
+        line-height: 1.4;
       }
     }
   </style>
